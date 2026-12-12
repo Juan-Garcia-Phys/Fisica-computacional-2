@@ -1,4 +1,4 @@
-# Proyecto final 8 — Valoración de opciones financieras con Monte Carlo
+# Proyecto final  — Valoración de opciones financieras con Monte Carlo
 
 **Física Computacional (106018C)**, Universidad del Valle, semestre 2026-II
 **Autor:** Juan Camilo García Cuartas
@@ -31,9 +31,9 @@ Se calcula el precio de una opción de compra (call) europea en el modelo de Bla
 
 ## Cómo ejecutarlo
 
-**En Google Colab (recomendado):**
+**En Google Colab:**
 1. Abrir `proyecto_opciones_montecarlo.ipynb` en Colab.
-2. Ejecutar todas las celdas en orden (*Entorno de ejecución → Ejecutar todas*). El notebook instala `meson` y `ninja`, escribe `modulo_opciones.f90`, lo compila con F2PY y genera las figuras en `figuras/`.
+2. Ejecutar todas las celdas en orden. El notebook instala `meson` y `ninja`, escribe `modulo_opciones.f90`, lo compila con F2PY y genera las figuras en `figuras/`.
 3. Si se modifica el código de Fortran y se recompila, reiniciar el entorno y volver a ejecutar desde el principio: Python no recarga una librería ya importada.
 
 **En un computador local** (requiere `gfortran` y Python con NumPy y Matplotlib):
@@ -44,7 +44,7 @@ python -m numpy.f2py -c modulo_opciones.f90 -m opc   # crea la librería opc
 jupyter notebook proyecto_opciones_montecarlo.ipynb  # y ejecutar todas las celdas
 ```
 
-La ejecución completa tarda menos de un minuto. Las semillas están fijas, así que los números se reproducen exactamente; solo los tiempos de cómputo cambian según el computador.
+solo los tiempos de cómputo cambian según el computador.
 
 ## Verificación
 
@@ -59,7 +59,7 @@ La última celda del notebook ejecuta los casos de prueba del enunciado y dos pr
 
 Resultado esperado: **6 de 6 PASS**.
 
-## Implementación propia
+## Implementación
 
 Todo el núcleo numérico está en `modulo_opciones.f90`. De las bibliotecas solo se usa el generador de números uniformes de Fortran (`random_number`), que es la entrada de Box–Muller. NumPy y Matplotlib se usan para tareas auxiliares (arreglos, tablas, ajuste de pendientes y gráficas), y `math.erf` solo como referencia en las comparaciones.
 
